@@ -1,0 +1,8 @@
+ct=$1
+gpu=$2
+
+CUDA_VISIBLE_DEVICES=${gpu} python Variant_Score/variant-scorer-main/src/variant_scoring.py -l GWAS/phenos.combined.hg38.based1.GWAS -g ref_genome/chrombpnet/hg38.fa  -m chrombpnet_model/${ct}_biasfrompublic/fold0/models/chrombpnet_nobias.h5 -o All_pheno/${ct}/fold0  -s ref_genome/chrombpnet/hg38.chrom.sizes -p peaks_no_blacklist.bed
+CUDA_VISIBLE_DEVICES=${gpu} python Variant_Score/variant-scorer-main/src/variant_scoring.py -l GWAS/phenos.combined.hg38.based1.GWAS -g ref_genome/chrombpnet/hg38.fa  -m chrombpnet_model/${ct}_biasfrompublic/fold1/models/chrombpnet_nobias.h5 -o All_pheno/${ct}/fold1  -s ref_genome/chrombpnet/hg38.chrom.sizes -p peaks_no_blacklist.bed
+CUDA_VISIBLE_DEVICES=${gpu} python Variant_Score/variant-scorer-main/src/variant_scoring.py -l GWAS/phenos.combined.hg38.based1.GWAS -g ref_genome/chrombpnet/hg38.fa  -m chrombpnet_model/${ct}_biasfrompublic/fold2/models/chrombpnet_nobias.h5 -o All_pheno/${ct}/fold2  -s ref_genome/chrombpnet/hg38.chrom.sizes -p peaks_no_blacklist.bed
+CUDA_VISIBLE_DEVICES=${gpu} python Variant_Score/variant-scorer-main/src/variant_scoring.py -l GWAS/phenos.combined.hg38.based1.GWAS -g ref_genome/chrombpnet/hg38.fa  -m chrombpnet_model/${ct}_biasfrompublic/fold3/models/chrombpnet_nobias.h5 -o All_pheno/${ct}/fold3  -s ref_genome/chrombpnet/hg38.chrom.sizes -p peaks_no_blacklist.bed
+CUDA_VISIBLE_DEVICES=${gpu} python Variant_Score/variant-scorer-main/src/variant_scoring.py -l GWAS/phenos.combined.hg38.based1.GWAS -g ref_genome/chrombpnet/hg38.fa  -m chrombpnet_model/${ct}_biasfrompublic/fold4/models/chrombpnet_nobias.h5 -o All_pheno/${ct}/fold4  -s ref_genome/chrombpnet/hg38.chrom.sizes -p peaks_no_blacklist.bed
